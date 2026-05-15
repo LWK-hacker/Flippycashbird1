@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>Sign Up – Bird Cash Fly</title>
+  <meta name="description" content="Create your free Bird Cash Fly account and start earning real rewards today."/>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐦</text></svg>"/>
+  <style>
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    :root{--neon:#00f5ff;--neon2:#b44fff;--neon3:#ffcc00;--bg:#08080f;--glass:rgba(255,255,255,0.04);--gborder:rgba(0,245,255,0.14);--text:#eef0f8;--muted:#7a8499;--err:#ff4d6d;--ok:#00f5a0}
+    html{scroll-behavior:smooth}
+    body{font-family:'Segoe UI',system-ui,sans-serif;background:var(--bg);color:var(--text);min-height:100vh;display:flex;flex-direction:column;opacity:0;animation:fIn .45s ease .05s forwards}
+    @keyframes fIn{to{opacity:1}}
+    /* ORBS */
+    .orbs{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+    .orb{position:absolute;border-radius:50%;filter:blur(90px);opacity:.1;animation:orbF 9s ease-in-out infinite}
+    .o1{width:420px;height:420px;background:var(--neon);top:-100px;left:-80px;animation-delay:0s}
+    .o2{width:320px;height:320px;background:var(--neon2);bottom:-80px;right:-60px;animation-delay:3.5s}
+    .o3{width:180px;height:180px;background:var(--neon3);top:55%;left:60%;animation-delay:6s}
+    @keyframes orbF{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(18px,-18px) scale(1.06)}}
+    /* NAV */
+    nav{position:relative;z-index:10;display:flex;align-items:center;justify-content:space-between;padding:15px 22px;background:rgba(8,8,15,.82);backdrop-filter:blur(18px);border-bottom:1px solid var(--gborder)}
+    .logo{font-size:1.15rem;font-weight:900;color:var(--neon);text-shadow:0 0 12px var(--neon);text-decoration:none}
+    .nav-link{color:var(--muted);text-decoration:none;font-size:.88rem;transition:color .2s}
+    .nav-link:hover{color:var(--neon)}
+    /* MAIN */
+    main{flex:1;display:flex;align-items:center;justify-content:center;padding:36px 16px 80px;position:relative;z-index:1}
+    .card{background:rgba(13,13,26,.94);border:1px solid var(--gborder);border-radius:26px;padding:40px 34px;width:100%;max-width:440px;backdrop-filter:blur(22px);box-shadow:0 24px 64px rgba(0,0,0,.55),0 0 0 1px rgba(0,245,255,.04);animation:cardUp .5s cubic-bezier(.2,.8,.3,1)}
+    @keyframes cardUp{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:translateY(0)}}
+    .ch{text-align:center;margin-bottom:30px}
+    .ci{font-size:3rem;margin-bottom:10px;animation:bBounce 1.6s ease-in-out infinite}
+    @keyframes bBounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+    .ct{font-size:1.55rem;font-weight:900;background:linear-gradient(135deg,var(--neon),var(--neon2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+    .cs{color:var(--muted);font-size:.84rem;margin-top:5px}
+    /* FORM */
+    .fg{margin-bottom:17px}
+    label{display:block;font-size:.78rem;font-weight:700;color:var(--muted);margin-bottom:6px;letter-spacing:.4px;text-transform:uppercase}
+    .iw{position:relative}
+    .ii{position:absolute;left:13px;top:50%;transform:translateY(-50%);font-size:.95rem;pointer-events:none}
+    input[type="text"],input[type="email"],input[type="password"]{width:100%;background:rgba(0,0,0,.32);border:1.5px solid rgba(255,255,255,.07);border-radius:13px;padding:13px 13px 13px 40px;color:var(--text);font-size:.95rem;outline:none;transition:all .25s;font-family:inherit;-webkit-appearance:none}
+    input:focus{border-color:var(--neon);box-shadow:0 0 0 3px rgba(0,245,255,.09);background:rgba(0,245,255,.025)}
+    input::placeholder{color:rgba(122,132,153,.45)}
+    .pt{position:absolute;right:13px;top:50%;transform:translateY(-50%);cursor:pointer;font-size:.95rem;color:var(--muted);user-select:none;transition:color .2s}
+    .pt:hover{color:var(--neon)}
+    .fe{font-size:.75rem;color:var(--err);margin-top:4px;display:none}
+    /* STRENGTH */
+    .sb{height:4px;border-radius:4px;background:rgba(255,255,255,.07);margin-top:7px;overflow:hidden}
+    .sf{height:100%;border-radius:4px;width:0;transition:all .4s}
+    .st{font-size:.72rem;margin-top:3px}
+    /* TERMS */
+    .terms{display:flex;align-items:flex-start;gap:10px;margin-bottom:20px}
+    .terms input[type="checkbox"]{width:16px;height:16px;margin-top:2px;accent-color:var(--neon);flex-shrink:0;cursor:pointer}
+    .terms label{font-size:.8rem;color:var(--muted);text-transform:none;letter-spacing:0;cursor:pointer}
+    .terms a{color:var(--neon);text-decoration:none}
+    /* BTN */
+    .btn-sub{width:100%;padding:15px;background:linear-gradient(135deg,var(--neon),var(--neon2));color:#08080f;font-weight:900;font-size:1rem;border:none;border-radius:14px;cursor:pointer;transition:all .25s;box-shadow:0 0 22px rgba(0,245,255,.38);letter-spacing:.3px}
+    .btn-sub:hover{transform:translateY(-2px);box-shadow:0 0 34px rgba(0,245,255,.58)}
+    .btn-sub:active{transform:scale(.98)}
+    .btn-sub:disabled{opacity:.55;cursor:not-allowed;transform:none}
+    .div{text-align:center;color:var(--muted);font-size:.8rem;margin:18px 0;position:relative}
+    .div::before,.div::after{content:'';position:absolute;top:50%;width:calc(50% - 28px);height:1px;background:var(--gborder)}
+    .div::before{left:0}.div::after{right:0}
+    .ll{text-align:center;font-size:.86rem;color:var(--muted)}
+    .ll a{color:var(--neon);text-decoration:none;font-weight:700}
+    /* SUCCESS */
+    .sov{display:none;position:fixed;inset:0;z-index:999;background:rgba(0,0,0,.82);backdrop-filter:blur(7px);align-items:center;justify-content:center}
+    .sov.show{display:flex}
+    .sb2{background:rgba(13,13,26,.98);border:1px solid rgba(0,245,160,.35);border-radius:26px;padding:48px 36px;text-align:center;max-width:360px;width:calc(100% - 32px);animation:pIn .4s cubic-bezier(.175,.885,.32,1.275)}
+    @keyframes pIn{from{opacity:0;transform:scale(.65)}to{opacity:1;transform:scale(1)}}
+    .sico{font-size:3.4rem;margin-bottom:14px;animation:spinIn .65s ease .1s both}
+    @keyframes spinIn{from{transform:rotate(-200deg) scale(0)}to{transform:rotate(0) scale(1)}}
+    /* BOTTOM NAV */
+    .bnav{position:fixed;bottom:0;left:0;right:0;background:rgba(8,8,15,.95);backdrop-filter:blur(16px);border-top:1px solid var(--gborder);display:flex;z-index:200;padding:6px 0 max(6px,env(safe-area-inset-bottom))}
+    .bn-item{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 4px;text-decoration:none;color:var(--muted);font-size:.62rem;font-weight:600;transition:all .2s;cursor:pointer;background:none;border:none;letter-spacing:.3px;text-transform:uppercase}
+    .bn-item .bni{font-size:1.35rem}
+    .bn-item:hover,.bn-item.active{color:var(--neon)}
+    /* TOAST */
+    .toast{position:fixed;top:18px;right:18px;z-index:9999;background:rgba(13,13,26,.97);border-radius:13px;padding:13px 18px;border-left:4px solid var(--err);color:var(--text);font-size:.85rem;box-shadow:0 8px 32px rgba(0,0,0,.4);transform:translateX(115%);transition:transform .35s cubic-bezier(.175,.885,.32,1.275);max-width:290px}
+    .toast.show{transform:translateX(0)}
+    .toast.ok{border-color:var(--ok)}
+    @media(max-width:480px){.card{padding:28px 18px}}
+  </style>
+</head>
+<body>
+<div class="orbs"><div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div></div>
+
+<nav>
+  <a href="index.html" class="logo">🐦 Bird Cash Fly</a>
+  <a href="login.html" class="nav-link">Already a player? Login →</a>
+</nav>
+
+<main>
+  <div class="card">
+    <div class="ch">
+      <div class="ci">🐦</div>
+      <div class="ct">Create Account</div>
+      <div class="cs">Join 50,000+ players earning real rewards</div>
+    </div>
+    <form id="sf" novalidate>
+      <div class="fg">
+        <label>Username</label>
+        <div class="iw"><span class="ii">👤</span><input type="text" id="un" placeholder="Choose a username" autocomplete="username"/></div>
+        <div class="fe" id="eu"></div>
+      </div>
+      <div class="fg">
+        <label>Email Address</label>
+        <div class="iw"><span class="ii">📧</span><input type="email" id="em" placeholder="your@email.com" autocomplete="email"/></div>
+        <div class="fe" id="ee"></div>
+      </div>
+      <div class="fg">
+        <label>Password</label>
+        <div class="iw"><span class="ii">🔒</span><input type="password" id="pw" placeholder="Create strong password" autocomplete="new-password"/><span class="pt" onclick="tp('pw',this)">👁</span></div>
+        <div class="sb"><div class="sf" id="sfill"></div></div>
+        <div class="st" id="stxt" style="color:var(--muted)"></div>
+        <div class="fe" id="ep"></div>
+      </div>
+      <div class="fg">
+        <label>Confirm Password</label>
+        <div class="iw"><span class="ii">🔑</span><input type="password" id="cp" placeholder="Repeat your password" autocomplete="new-password"/><span class="pt" onclick="tp('cp',this)">👁</span></div>
+        <div class="fe" id="ec"></div>
+      </div>
+      <div class="terms">
+        <input type="checkbox" id="tc"/>
+        <label for="tc">I agree to the <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a></label>
+      </div>
+      <button type="submit" class="btn-sub" id="sb3">🚀 Create My Account</button>
+      <div class="div">or</div>
+      <div class="ll">Already have an account? <a href="login.html">Login here</a></div>
+    </form>
+  </div>
+</main>
+
+<!-- SUCCESS -->
+<div class="sov" id="sov">
+  <div class="sb2">
+    <div class="sico">🎉</div>
+    <div style="font-size:1.4rem;font-weight:900;color:var(--ok);margin-bottom:8px">Account Created!</div>
+    <div style="color:var(--muted);font-size:.88rem;line-height:1.5;margin-bottom:24px" id="smsg">Welcome! Your wallet starts at 0 coins.</div>
+    <a href="game.html" style="display:block;padding:14px;background:linear-gradient(135deg,var(--ok),var(--neon));color:#08080f;font-weight:900;border-radius:13px;text-decoration:none;font-size:.95rem;transition:all .25s">🎮 Start Playing & Earning</a>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<!-- BOTTOM NAV -->
+<div class="bnav">
+  <a href="index.html" class="bn-item"><span class="bni">🏠</span>Home</a>
+  <a href="login.html" class="bn-item"><span class="bni">🔐</span>Login</a>
+  <a href="signup.html" class="bn-item active"><span class="bni">✨</span>Sign Up</a>
+  <a href="https://wa.me/923367027845" target="_blank" class="bn-item"><span class="bni">💬</span>Support</a>
+</div>
+
+<script>
+  function tp(id,el){const i=document.getElementById(id);i.type=i.type==='password'?'text':'password';el.textContent=i.type==='password'?'👁':'🙈'}
+  function showToast(msg,type='err'){const t=document.getElementById('toast');t.textContent=msg;t.className='toast'+(type==='ok'?' ok':'')+' show';setTimeout(()=>t.className='toast',3200)}
+  function str(p){let s=0;if(p.length>=6)s++;if(p.length>=10)s++;if(/[A-Z]/.test(p))s++;if(/[0-9]/.test(p))s++;if(/[^A-Za-z0-9]/.test(p))s++;return s}
+  document.getElementById('pw').addEventListener('input',function(){
+    const s=str(this.value);const f=document.getElementById('sfill');const t=document.getElementById('stxt');
+    const c=['','#ff4d6d','#ff8c00','#ffcc00','#7cf9a0','#00f5a0'];const l=['','Very Weak','Weak','Fair','Strong','Very Strong'];
+    f.style.width=(s*20)+'%';f.style.background=c[s]||'';t.textContent=this.value?l[s]:'';t.style.color=c[s]||'var(--muted)'
+  });
+  document.getElementById('sf').addEventListener('submit',function(e){
+    e.preventDefault();
+    const un=document.getElementById('un').value.trim();
+    const em=document.getElementById('em').value.trim();
+    const pw=document.getElementById('pw').value;
+    const cp=document.getElementById('cp').value;
+    const tc=document.getElementById('tc').checked;
+    ['eu','ee','ep','ec'].forEach(id=>{document.getElementById(id).style.display='none'});
+    let ok=true;
+    function se(id,m){const el=document.getElementById(id);el.textContent='⚠ '+m;el.style.display='block';ok=false}
+    if(!un||un.length<3)se('eu','Username must be at least 3 characters');
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em))se('ee','Enter a valid email address');
+    if(pw.length<6)se('ep','Password must be at least 6 characters');
+    if(pw!==cp)se('ec','Passwords do not match');
+    if(!tc){showToast('⚠ Please agree to the Terms of Service');ok=false}
+    if(!ok)return;
+    const users=JSON.parse(localStorage.getItem('bcf_users')||'[]');
+    if(users.find(u=>u.username.toLowerCase()===un.toLowerCase())){se('eu','Username already taken');return}
+    if(users.find(u=>u.email.toLowerCase()===em.toLowerCase())){se('ee','Email already registered');return}
+    const btn=document.getElementById('sb3');
+    btn.disabled=true;btn.textContent='⏳ Creating account...';
+    setTimeout(()=>{
+      const now=new Date().toISOString();
+      const user={username:un,email:em,password:pw,coins:0,highscore:0,totalgames:0,joined:now,transactions:[]};
+      users.push(user);
+      localStorage.setItem('bcf_users',JSON.stringify(users));
+      localStorage.setItem('bcf_user',JSON.stringify(user));
+      localStorage.setItem('bcf_current',un);
+      document.getElementById('smsg').textContent=`Welcome, ${un}! Your wallet is ready. Time to fly!`;
+      document.getElementById('sov').classList.add('show');
+      btn.disabled=false;btn.textContent='🚀 Create My Account';
+    },1100);
+  });
+</script>
+</body>
+</html>
